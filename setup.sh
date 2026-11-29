@@ -9,6 +9,7 @@ fi
 INFRA="$(cd "$(dirname "$0")" && pwd)"
 OWNER="${SUDO_USER:-root}"
 SWAP_SIZE="${SWAP_SIZE:-1G}"
+SSH_KEYS_ONLY="${SSH_KEYS_ONLY:-}"
 
 step() {
   printf '\n\033[1m== %s\033[0m\n' "$1"
@@ -80,7 +81,9 @@ ufw --force enable
 
 step "SSH"
 KEYS="$(getent passwd "$OWNER" | cut -d: -f6)/.ssh/authorized_keys"
-if [ -s "$KEYS" ]; then
+if [ "$SSH_KEYS_ONLY" != 1 ]; then
+  echo "SSH settings are left as they are. To allow only SSH keys: sudo SSH_KEYS_ONLY=1 bash $0"
+elif [ -s "$KEYS" ]; then
   cat > /etc/ssh/sshd_config.d/10-hardening.conf <<'EOF'
 PasswordAuthentication no
 KbdInteractiveAuthentication no

@@ -5,6 +5,8 @@ sudo git clone https://github.com/doh4x/server-infra.git /srv/infra
 sudo bash /srv/infra/setup.sh
 ```
 
+Настройки SSH скрипт не трогает. Оставить вход только по ключам, без пароля: `sudo SSH_KEYS_ONLY=1 bash /srv/infra/setup.sh`. Перед этим проверьте, что ваш ключ уже пускает на сервер.
+
 ## Развернуть приложение
 
 ```bash
